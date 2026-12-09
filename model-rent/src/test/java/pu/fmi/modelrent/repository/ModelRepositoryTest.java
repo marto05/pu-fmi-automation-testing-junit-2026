@@ -1,6 +1,7 @@
 package pu.fmi.modelrent.repository;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pu.fmi.modelrent.model.AiModel;
 import pu.fmi.modelrent.model.enums.ModelSize;
@@ -44,5 +45,18 @@ public class ModelRepositoryTest {
 
         assertNotEquals("maritsa-small-1", maritsaSmallTwo.getName());
         assertEquals("maritsa-small-2", maritsaSmallTwo.getName());
+    }
+
+    @Test
+    @DisplayName("Няма свободен малък модел")
+    void returnsNullWhenBothSmallModelsAreBusy() {
+        AiModel firstSmallModel = modelRepository.findByName("maritsa-small-1");
+        AiModel secondSmallModel = modelRepository.findByName("maritsa-small-2");
+        firstSmallModel.setBusy(true);
+        secondSmallModel.setBusy(true);
+
+        AiModel freeModel = modelRepository.findFreeBySize(ModelSize.SMALL);
+
+        assertNull(freeModel);
     }
 }
